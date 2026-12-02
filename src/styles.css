@@ -2670,6 +2670,7 @@ footer {
 :root:has(.page-shell[data-theme='dark']) .travel-card,
 :root:has(.page-shell[data-theme='dark']) .itinerary-card,
 :root:has(.page-shell[data-theme='dark']) .map-card,
+:root:has(.page-shell[data-theme='dark']) .weather-card,
 :root:has(.page-shell[data-theme='dark']) .wiki-card,
 :root:has(.page-shell[data-theme='dark']) .budget-card {
   background: #211f2e;
@@ -4683,5 +4684,109 @@ summary:focus-visible {
   a {
     color: #171622 !important;
     text-decoration: none !important;
+  }
+}
+
+.weather-card {
+  padding: 15px;
+}
+.weather-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.weather-heading-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f0ecff;
+  color: #6848d9;
+}
+.weather-heading .meta-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 8px;
+}
+.weather-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.weather-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.weather-day {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 2px 7px;
+  border-radius: 5px;
+  background: #f8f6f1;
+  color: var(--ink);
+  text-align: center;
+}
+.weather-day > svg {
+  color: #7354db;
+}
+.weather-weekday {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+.weather-temperature {
+  white-space: nowrap;
+  font-size: 9px;
+}
+.weather-temperature span {
+  color: var(--muted);
+}
+.weather-day > small {
+  color: var(--muted);
+  font-size: 7px;
+  white-space: nowrap;
+}
+.weather-message {
+  min-height: 42px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.weather-attribution {
+  display: inline-block;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 8px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:root:has(.page-shell[data-theme='dark']) .weather-day {
+  background: #292638;
+  color: #f1edff;
+}
+:root:has(.page-shell[data-theme='dark']) .weather-day > svg,
+:root:has(.page-shell[data-theme='dark']) .weather-heading-icon {
+  color: #b5a5ff;
+}
+:root:has(.page-shell[data-theme='dark']) .weather-heading-icon {
+  background: #302a46;
+}
+@media (max-width: 420px) {
+  .weather-week {
+    grid-template-columns: repeat(7, 58px);
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+}
+@media print {
+  .weather-card {
+    break-inside: avoid;
   }
 }

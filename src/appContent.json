@@ -146,7 +146,29 @@
     "dayThemeFallback": "A day in {city}",
     "snapshotTitle": "A quick look at {city}",
     "wikipediaLink": "A little more on Wikipedia",
-    "wikiMark": "W"
+    "wikiMark": "W",
+    "weather": {
+      "ariaLabel": "7-day weather forecast for {city}",
+      "kicker": "WEATHER THIS WEEK",
+      "title": "In {city}",
+      "forecastAria": "Forecast for the next seven days",
+      "loading": "Checking the forecast…",
+      "unavailable": "Weather is unavailable right now.",
+      "rainChance": "{percent}% rain",
+      "attribution": "Weather data by Open-Meteo",
+      "conditions": {
+        "clear": "Clear sky",
+        "mostlyClear": "Mostly clear",
+        "partlyCloudy": "Partly cloudy",
+        "overcast": "Overcast",
+        "fog": "Foggy",
+        "drizzle": "Drizzle",
+        "rain": "Rain",
+        "snow": "Snow",
+        "thunderstorm": "Thunderstorm",
+        "conditionsVary": "Variable conditions"
+      }
+    }
   },
   "budget": {
     "title": "YOUR BUDGET PLAN",

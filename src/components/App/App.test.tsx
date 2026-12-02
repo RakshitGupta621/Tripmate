@@ -20,6 +20,10 @@ vi.mock('../../services/travel.js', () => ({
   })),
   requestItinerary: vi.fn(),
 }))
+vi.mock('../../services/weather.js', () => ({
+  describeWeatherCode: vi.fn(() => ({ label: 'clear', icon: 'sun' })),
+  getWeatherForecast: vi.fn(async () => ({ timezone: 'Asia/Kolkata', days: [] })),
+}))
 vi.mock('../TripMap/TripMap', () => ({
   default: () => <div data-testid="map">Trip map</div>,
 }))

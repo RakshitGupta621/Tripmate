@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronDown, Clock3, MapPin, Sparkles, TrainFront } from 'lucide-react'
 import BudgetBreakdown from '../BudgetBreakdown/BudgetBreakdown'
 import ItineraryActions from '../ItineraryActions/ItineraryActions'
+import DestinationWeather from '../DestinationWeather/DestinationWeather'
 import SpotlightSurface from '../SpotlightSurface/SpotlightSurface'
 import TripMap from '../TripMap/TripMap'
 import { fillText } from '../../utils/util_constants.js'
@@ -157,6 +158,10 @@ export default function TripResults({ state, actions, resultsRef }: TripResultsP
             </div>
             <aside className="right-results">
               <BudgetBreakdown allocation={budgetAllocation} />
+              <DestinationWeather
+                destination={places.destination || null}
+                city={places.destination?.name || form.destination}
+              />
               <SpotlightSurface className="map-card">
                 <div className="map-card-heading">
                   <span className="meta-label">{content.destinationCity}</span>

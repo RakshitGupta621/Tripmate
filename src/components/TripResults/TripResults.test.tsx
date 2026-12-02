@@ -4,6 +4,10 @@ import { INITIAL_FORM } from '../../constants/trip.js'
 import TripResults from './TripResults'
 
 vi.mock('../TripMap/TripMap', () => ({ default: () => <div>Map preview</div> }))
+vi.mock('../../services/weather.js', () => ({
+  describeWeatherCode: vi.fn(() => ({ label: 'clear', icon: 'sun' })),
+  getWeatherForecast: vi.fn(() => new Promise(() => {})),
+}))
 
 describe('TripResults', () => {
   it('shows the itinerary and destination map after planning', async () => {
